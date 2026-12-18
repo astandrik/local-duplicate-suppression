@@ -18,3 +18,14 @@ keywords:
   - directed girth
   - Lean 4
   - formal verification
+references:
+  - type: article
+    title: "Local Duplicate Suppression in Vector Search with Overlapping Lists"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    year: 2026
+    date-published: "2026-12-18"
+    doi: "10.83249/s0vy-y368"
+    url: "https://www.alphaxiv.org/abs/2612.local-duplicate-suppression"

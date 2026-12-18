@@ -1,6 +1,8 @@
 # Local Duplicate Suppression in Vector Search with Overlapping Lists
 
-**[Anton Standrik](https://orcid.org/0009-0004-3091-4951)** · 18 December 2026 · [Software archive on Zenodo](https://zenodo.org/records/25370893) · DOI `10.5281/zenodo.25370893`
+**[Anton Standrik](https://orcid.org/0009-0004-3091-4951)** · 18 December 2026 · [Preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.local-duplicate-suppression) · [DOI 10.83249/s0vy-y368](https://doi.org/10.83249/s0vy-y368)
+
+[Software archive on Zenodo](https://zenodo.org/records/25370893) · version 1.0.0 · DOI `10.5281/zenodo.25370893`
 
 When an index places a record in several inverted lists, a query may find more than one copy. Each posting must decide locally whether to score the record. Exactly one matching posting must say yes whenever there is a match. How many bits are needed per copy?
 
