@@ -1,0 +1,22 @@
+import LocalChoice
+
+-- Negative control. This weakened provider still uses standard axioms,
+-- but the extra hypothesis must prevent it from satisfying the original type.
+open LocalChoice
+namespace Regression
+
+def Required : Prop :=
+  ∀ r s : ℕ, (s=2 ∨ s=3 ∨ s=4) → s<r →
+    let h := Evaluation.rate r s
+    ∃ K : ℕ, 0<K ∧ ∀ n : ℕ, 2*r+6 ≤ n →
+      ∃ c : Fin n → Geometry.Vec (r+h+1), Function.Injective c ∧
+        (∀ i, Geometry.dot (c i) (c i) = 1) ∧
+        (∀ B, Geometry.vectorWorks c r B (fun k ↦ k=s) →
+          n^h ≤ K * Evaluation.loss n s h * B) ∧
+        (∃ B, Geometry.vectorWorks c r B (fun k ↦ k=s) ∧ B ≤ r*n^h)
+
+example : Required := @Evaluation.reduced
+theorem weakened (_extra : False) : Required := @Evaluation.reduced
+#print axioms weakened
+example : Required := @weakened
+end Regression

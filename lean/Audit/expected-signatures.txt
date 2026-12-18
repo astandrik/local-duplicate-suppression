@@ -1,0 +1,319 @@
+@LocalChoice.Geometry.dimension_law : ∀ {n d r : ℕ},
+  2 ≤ d →
+    0 < r →
+      2 * r ≤ n →
+        have t := min r (d / 2);
+        (∀ (c : Fin n → LocalChoice.Geometry.Vec d),
+            LocalChoice.Geometry.vectorWorks c r (LocalChoice.Geometry.cost r d * n ^ (t - 1)) fun x => True) ∧
+          ∃ c,
+            Function.Injective c ∧
+              (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+                ∀ (p : ℕ),
+                  t ≤ p →
+                    p + r ≤ n →
+                      ∀ (B : ℕ), (LocalChoice.Geometry.vectorWorks c r B fun k => k = p) → n ^ (t - 1) ≤ (8 * r) ^ t * B
+@LocalChoice.Geometry.dimension_upper : ∀ {n d r : ℕ},
+  2 ≤ d →
+    0 < r →
+      0 < n →
+        ∀ (c : Fin n → LocalChoice.Geometry.Vec d),
+          LocalChoice.Geometry.vectorWorks c r (LocalChoice.Geometry.cost r d * n ^ (min r (d / 2) - 1)) fun x => True
+@LocalChoice.Shallow.count_strict : ∀ {I : Type} [inst : Fintype I] {d r : ℕ},
+  0 < Fintype.card I →
+    ∀ (V : LocalChoice.Shallow.Space I),
+      Module.finrank ℝ ↥V ≤ d →
+        ∀ (F : Finset (Finset I)),
+          (∀ T ∈ F, T.card ≤ r) →
+            ∀ (a : I → ℝ),
+              (∀ (T : ↥F), ∃ x, LocalChoice.Shallow.Strict a ↑x ↑T) →
+                F.card ≤ LocalChoice.Shallow.cutCost r d * Fintype.card I ^ (d / 2)
+@LocalChoice.Shallow.trace_bound : ∀ {n d : ℕ} (c : Fin n → LocalChoice.Geometry.Vec d) (r : ℕ)
+  (W : LocalChoice.Probe n),
+  Finset.Nonempty W →
+    (LocalChoice.Shallow.tracesAt (LocalChoice.Shallow.possible c r) W).card ≤
+      LocalChoice.Shallow.signCost r d * Finset.card W ^ min r (d / 2)
+@LocalChoice.Regular.strong_lower : ∀ {n t r d : ℕ},
+  0 < t →
+    t ≤ r →
+      2 * t ≤ d →
+        8 * r ≤ n →
+          ∃ c,
+            Function.Injective c ∧
+              (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+                ∀ (s : ℕ),
+                  t ≤ s →
+                    s + r ≤ n →
+                      ∀ (B : ℕ),
+                        LocalChoice.Regular.informed c r s B (LocalChoice.Regular.margin n t) →
+                          n ^ (t - 1) ≤ (4 * t) ^ t * r ^ 2 * B
+@LocalChoice.Regular.strong_upper : ∀ {n r d : ℕ},
+  2 ≤ d →
+    0 < r →
+      0 < n →
+        ∀ (c : Fin n → LocalChoice.Geometry.Vec d) (s : ℕ) {g : ℝ},
+          0 < g → LocalChoice.Regular.informed c r s (LocalChoice.Geometry.cost r d * n ^ (min r (d / 2) - 1)) g
+@LocalChoice.Regular.same_scores : ∀ {n t s : ℕ} (e : LocalChoice.Regular.Slot n t ≃ Fin n),
+  t ≤ s →
+    ∀ {b : Fin t → ℕ},
+      LocalChoice.Regular.Inside n s b →
+        LocalChoice.Regular.scores (LocalChoice.Regular.book e) (LocalChoice.Regular.aim n s b) =
+          LocalChoice.Regular.scores (LocalChoice.Regular.book e) (LocalChoice.Regular.aim n s 0)
+@LocalChoice.Regular.window_gap : ∀ {n t s : ℕ} (e : LocalChoice.Regular.Slot n t ≃ Fin n),
+  0 < t →
+    t ≤ s →
+      2 * s ≤ n →
+        ∀ {b : Fin t → ℕ},
+          LocalChoice.Regular.Inside n s b →
+            LocalChoice.Regular.Gap (LocalChoice.Regular.book e) (LocalChoice.Regular.margin n t)
+              (LocalChoice.Regular.aim n s b) (LocalChoice.Regular.Window e s b)
+@LocalChoice.Regular.long_range : ∀ {n t r s B : ℕ} (e : LocalChoice.Regular.Slot n t ≃ Fin n),
+  0 < t →
+    t ≤ r →
+      8 * r ≤ n →
+        t ≤ s →
+          s + r ≤ n →
+            LocalChoice.Regular.informed (LocalChoice.Regular.book e) r s B (LocalChoice.Regular.margin n t) →
+              n ^ (t - 1) ≤ (4 * t) ^ t * r ^ 2 * B
+@LocalChoice.Near.arbitrary : ∀ {n r d : ℕ},
+  0 < r →
+    r ≤ n →
+      (∀ (c : Fin n → LocalChoice.Geometry.Vec d),
+          LocalChoice.Geometry.vectorWorks c r (LocalChoice.Near.hashSize r n) fun s => n - s < r) ∧
+        ∀ (q : ℕ),
+          0 < q → q < r → ∀ (B : ℕ), (LocalChoice.Paper.works n r B fun s => s = n - q) → n - q + 1 ≤ (r - q) * 2 ^ B
+@LocalChoice.Near.lower : ∀ {n r B q : ℕ},
+  0 < q → q < r → r ≤ n → (LocalChoice.Paper.works n r B fun k => k = n - q) → n - q + 1 ≤ (r - q) * 2 ^ B
+@LocalChoice.Near.independent : ∀ {n r B q k d : ℕ} {c : Fin n → LocalChoice.Geometry.Vec d},
+  0 < q →
+    q < r →
+      r ≤ n →
+        (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) →
+          Function.Injective c →
+            LocalChoice.Near.Bounded c r k → (LocalChoice.Geometry.vectorWorks c r B fun s => s = n - q) → n ≤ k * 2 ^ B
+@LocalChoice.Lines.five : ∀ {n r k d : ℕ} {P : Fin n → LocalChoice.Lines.Pt},
+  LocalChoice.Lines.Configuration P r k →
+    r ≤ n →
+      5 ≤ d →
+        ∃ c,
+          Function.Injective c ∧
+            (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+              ∀ (q : ℕ),
+                0 < q → q < r → ∀ (B : ℕ), (LocalChoice.Geometry.vectorWorks c r B fun s => s = n - q) → n ≤ k * 2 ^ B
+@LocalChoice.Blocks.dim_four : ∀ {n : ℕ},
+  1 < n →
+    ∃ c,
+      Function.Injective c ∧
+        (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+          ∀ (r q B : ℕ),
+            r < n →
+              q < r → r ≤ 2 * q → (LocalChoice.Geometry.vectorWorks c r B fun s => s = n - q) → n / q ≤ 2 ^ (q * B)
+@LocalChoice.Pair.pairs : ∀ {n r : ℕ},
+  2 ≤ r →
+    2 * r < n →
+      (∃ B, (LocalChoice.Paper.works n r B fun k => k = 2) ∧ B ≤ r * n ^ (r / 2)) ∧
+        ∀ (B : ℕ), (LocalChoice.Paper.works n r B fun k => k = 2) → n ^ (r / 2) ≤ 2 ^ r * r.factorial * r ^ (r / 2) * B
+LocalChoice.Ends.one : ∀ (n r : ℕ), LocalChoice.Paper.works n r 1 fun k => k = 1
+LocalChoice.Ends.all : ∀ (n r : ℕ), LocalChoice.Paper.works n r 2 fun k => k = n
+@LocalChoice.Ends.no_one : ∀ {n r : ℕ}, 2 ≤ r → r < n → ¬LocalChoice.Paper.works n r 1 fun k => k = n
+@LocalChoice.Geometry.fixed_codebook : ∀ {n r : ℕ},
+  0 < r →
+    r < n →
+      ∃ c,
+        LocalChoice.Geometry.Universal c r ∧
+          ∀ (B : ℕ) (legal : ℕ → Prop),
+            (∀ (k : ℕ), legal k → k ≤ r) →
+              (LocalChoice.Geometry.vectorWorks c r B legal ↔ LocalChoice.Paper.works n r B legal)
+LocalChoice.Geometry.vector_three : ∀ (r : ℕ),
+  3 ≤ r →
+    have h := r - 1 - LocalChoice.Paper.maxOut r 3;
+    ∃ K,
+      0 < K ∧
+        ∀ (n : ℕ),
+          2 * r < n →
+            ∃ c,
+              LocalChoice.Geometry.Universal c r ∧
+                (∃ B, (LocalChoice.Geometry.vectorWorks c r B fun k => k = 3) ∧ B ≤ r * n ^ h) ∧
+                  ∀ (B : ℕ), (LocalChoice.Geometry.vectorWorks c r B fun k => k = 3) → n ^ h ≤ K * B
+LocalChoice.Geometry.vector_four : ∀ (r : ℕ),
+  4 ≤ r →
+    have h := r - 1 - LocalChoice.Paper.maxOut r 4;
+    ∃ K,
+      0 < K ∧
+        ∀ (n : ℕ),
+          2 * r + 4 < n →
+            ∃ c,
+              LocalChoice.Geometry.Universal c r ∧
+                (∃ B, (LocalChoice.Geometry.vectorWorks c r B fun k => k = 4) ∧ B ≤ r * n ^ h) ∧
+                  ∀ (B : ℕ),
+                    (LocalChoice.Geometry.vectorWorks c r B fun k => k = 4) →
+                      n ^ h ≤ K * ((Nat.log 2 n).sqrt + 1) ^ (h - 2) * B
+LocalChoice.Paper.triples : ∀ (r : ℕ), 3 ≤ r → LocalChoice.Paper.sandwich r 3 (fun m => m = 3) fun x => 1
+LocalChoice.Paper.quadruples_sharp : ∀ (r : ℕ),
+  4 ≤ r →
+    have h := r - 1 - LocalChoice.Paper.maxOut r 4;
+    ∃ c,
+      0 < c ∧
+        ∀ (n : ℕ),
+          2 * r < n →
+            (∃ B, (LocalChoice.Paper.works n r B fun k => k ≤ 4) ∧ B ≤ r * n ^ h) ∧
+              ∀ (B : ℕ),
+                (LocalChoice.Paper.works n r B fun k => k ≤ 4) → n ^ h ≤ c * ((Nat.log 2 n).sqrt + 1) ^ (h - 2) * B
+LocalChoice.Paper.exactly_four : ∀ (r : ℕ),
+  4 ≤ r →
+    have h := r - 1 - LocalChoice.Paper.maxOut r 4;
+    ∃ c,
+      0 < c ∧
+        ∀ (n : ℕ),
+          2 * r + 4 < n →
+            (∃ B, (LocalChoice.Paper.works n r B fun k => k = 4) ∧ B ≤ r * n ^ h) ∧
+              ∀ (B : ℕ),
+                (LocalChoice.Paper.works n r B fun k => k = 4) → n ^ h ≤ c * ((Nat.log 2 n).sqrt + 1) ^ (h - 2) * B
+@LocalChoice.Walk.System.quadratic : ∀ {V I E : Type} (G : LocalChoice.Walk.System V I E) (A : Finset V) (q : ℕ)
+  [Fintype I], 0 < q → A.Nonempty → (∀ v ∈ A, 8 * q ≤ (G.links A v).card) → 2 ^ (q * q) ≤ (Finset.image G.tab A).card
+LocalChoice.Paper.triples_limit : ∀ (r : ℕ),
+  3 ≤ r →
+    Filter.Tendsto (fun n => Real.log ↑(LocalChoice.Paper.optimum n r fun m => m = 3) / Real.log ↑n) Filter.atTop
+      (nhds ↑(r - 1 - LocalChoice.Paper.maxOut r 3))
+LocalChoice.Paper.quadruples_limit : ∀ (r : ℕ),
+  4 ≤ r →
+    Filter.Tendsto (fun n => Real.log ↑(LocalChoice.Paper.optimum n r fun m => m ≤ 4) / Real.log ↑n) Filter.atTop
+      (nhds ↑(r - 1 - LocalChoice.Paper.maxOut r 4))
+LocalChoice.Paper.four_copy_example : LocalChoice.Paper.limitValue 4 (fun k => k = 3) 2 ∧
+  LocalChoice.Paper.limitValue 4 (fun k => k ≤ 4) 3
+LocalChoice.Paper.triangle_iff : ∀ (r : ℕ),
+  3 ≤ r → (LocalChoice.Paper.limitValue r (fun k => k = 3) (r - 1 - (r - 1) / 3) ↔ LocalChoice.Cyclic.CH r 3)
+LocalChoice.Paper.four_iff : ∀ (r : ℕ),
+  4 ≤ r → (LocalChoice.Paper.limitValue r (fun k => k ≤ 4) (r - 1 - (r - 1) / 4) ↔ LocalChoice.Cyclic.CH r 4)
+@LocalChoice.Boundary.common_book : ∀ {n r : ℕ},
+  2 ≤ r →
+    8 * r ≤ n →
+      ∃ c,
+        Function.Injective c ∧
+          LocalChoice.Geometry.Universal c r ∧
+            (∀ (B : ℕ) (legal : ℕ → Prop),
+                (∀ (k : ℕ), legal k → k ≤ r) →
+                  (LocalChoice.Geometry.vectorWorks c r B legal ↔ LocalChoice.Paper.works n r B legal)) ∧
+              (∀ (s : ℕ),
+                  r ≤ s →
+                    s + r ≤ n →
+                      ∀ (B : ℕ),
+                        (LocalChoice.Geometry.vectorWorks c r B fun k => k = s) → n ^ (r - 1) ≤ (8 * r) ^ r * B) ∧
+                (∀ (q : ℕ),
+                    0 < q →
+                      q < r →
+                        ∀ (B : ℕ),
+                          (LocalChoice.Geometry.vectorWorks c r B fun k => k = n - q) → n - q + 1 ≤ (r - q) * 2 ^ B) ∧
+                  ¬LocalChoice.Geometry.vectorWorks c r 1 fun k => k = n
+@LocalChoice.Boundary.dimension_nine : ∀ {n : ℕ},
+  16 ≤ n →
+    (∀ (c : Fin n → LocalChoice.Geometry.Vec 9),
+        LocalChoice.Geometry.vectorWorks c 5 (LocalChoice.Geometry.cost 5 9 * n ^ 3) fun x => True) ∧
+      ∃ c,
+        Function.Injective c ∧
+          (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+            ∀ (B : ℕ),
+              (LocalChoice.Geometry.vectorWorks c 5 B fun p => p = 3) → n ^ 3 ≤ LocalChoice.Evaluation.charge 5 3 4 * B
+@LocalChoice.Evaluation.codebook : ∀ {n r k : ℕ},
+  2 ≤ r →
+    0 < k →
+      k ≤ r →
+        2 * r + 6 ≤ n →
+          ∃ c F,
+            Function.Injective c ∧
+              (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+                LocalChoice.Evaluation.Design r k (LocalChoice.Evaluation.primary n) F ∧
+                  (∀ T ∈ F, LocalChoice.Intervals.Route c T) ∧
+                    ∀ (S : LocalChoice.Probe n),
+                      Finset.Nonempty S → 2 * Finset.card S < r + k → LocalChoice.Intervals.Route c S
+@LocalChoice.Evaluation.transfer : ∀ {n r k : ℕ},
+  2 ≤ r →
+    0 < k →
+      k ≤ r →
+        2 * r + 6 ≤ n →
+          ∃ c,
+            Function.Injective c ∧
+              (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+                ∀ (s : ℕ),
+                  s = 2 ∨ s = 3 ∨ s = 4 →
+                    s < r →
+                      LocalChoice.Evaluation.rate r s + 1 ≤ k →
+                        ∀ (B : ℕ),
+                          (LocalChoice.Geometry.vectorWorks c r B fun j => j = s) →
+                            n ^ LocalChoice.Evaluation.rate r s ≤
+                              LocalChoice.Evaluation.charge r s k *
+                                  LocalChoice.Evaluation.loss n s (LocalChoice.Evaluation.rate r s) *
+                                B
+LocalChoice.Evaluation.reduced : ∀ (r s : ℕ),
+  s = 2 ∨ s = 3 ∨ s = 4 →
+    s < r →
+      have h := LocalChoice.Evaluation.rate r s;
+      ∃ K,
+        0 < K ∧
+          ∀ (n : ℕ),
+            2 * r + 6 ≤ n →
+              ∃ c,
+                Function.Injective c ∧
+                  (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+                    (∀ (B : ℕ),
+                        (LocalChoice.Geometry.vectorWorks c r B fun k => k = s) →
+                          n ^ h ≤ K * LocalChoice.Evaluation.loss n s h * B) ∧
+                      ∃ B, (LocalChoice.Geometry.vectorWorks c r B fun k => k = s) ∧ B ≤ r * n ^ h
+@LocalChoice.Evaluation.pack_four : ∀ {n r B : ℕ} {F : Finset (LocalChoice.Probe n)} {U : LocalChoice.Probe n}
+  {l b : ℕ},
+  LocalChoice.Evaluation.Design r l U F →
+    2 * r < n →
+      4 < r →
+        l ≤ r →
+          LocalChoice.exponent r 4 + 1 ≤ l →
+            ∀ (lab : LocalChoice.Probe n → Fin n → Fin B) (f : LocalChoice.Code n b) (enc : Fin B → Fin b),
+              b ≤ 2 * n ^ r →
+                (LocalChoice.Correct f r fun k => k ≤ 4) →
+                  (∀ T ∈ F, ∀ (i : LocalChoice.Names n), f.label T i = enc (lab T i)) →
+                    have h := LocalChoice.exponent r 4;
+                    have t := min 2 h;
+                    F.card ≤
+                      LocalChoice.colorCost r *
+                        (n *
+                          (B *
+                            (LocalChoice.secondBound r ^ t *
+                              ((LocalChoice.Refined.price r * LocalChoice.Refined.width n) ^ (h - t) *
+                                n ^ (l - 1 - h)))))
+@LocalChoice.Extension.extend : ∀ {n r s B : ℕ} {F : Finset (LocalChoice.Probe n)} {P : LocalChoice.Probe n → Prop}
+  {f : LocalChoice.Code n B},
+  LocalChoice.Extension.Works F P f r s →
+    2 ≤ s →
+      s ≤ 4 →
+        ∃ g,
+          (∀ T ∈ F,
+              ∀ (S : LocalChoice.Probe n), Finset.card S ≤ s → (∃ i ∈ T, i ∈ S) → ∃! i, LocalChoice.Wins g T S i) ∧
+            ∀ (T S : LocalChoice.Probe n),
+              P S → ∀ (i : LocalChoice.Names n), g.emit i (g.label T i) S ↔ f.emit i (f.label T i) S
+@LocalChoice.Transversal.together : ∀ {n d r : ℕ},
+  2 ≤ r →
+    8 * r ≤ n →
+      2 * r ≤ d →
+        ∃ c,
+          Function.Injective c ∧
+            (∀ (i : Fin n), LocalChoice.Geometry.dot (c i) (c i) = 1) ∧
+              (∀ (s : ℕ),
+                  s = 2 ∨ s = 3 ∨ s = 4 →
+                    s < r →
+                      ∀ (B : ℕ),
+                        LocalChoice.Regular.informed c r s B (LocalChoice.Regular.margin n r) →
+                          n ^ LocalChoice.Evaluation.rate r s ≤
+                            LocalChoice.Transversal.overheadCost r s *
+                                LocalChoice.Evaluation.loss n s (LocalChoice.Evaluation.rate r s) *
+                              B) ∧
+                ∀ (s : ℕ),
+                  r ≤ s →
+                    s + r ≤ n →
+                      ∀ (B : ℕ),
+                        LocalChoice.Regular.informed c r s B (LocalChoice.Regular.margin n r) →
+                          n ^ (r - 1) ≤ (4 * r) ^ r * r ^ 2 * B
+@LocalChoice.Transversal.scheme : ∀ {n r p B : ℕ} (e : LocalChoice.Regular.Slot n r ≃ Fin n),
+  8 * r ≤ n →
+    0 < p →
+      p ≤ r →
+        LocalChoice.Regular.informed (LocalChoice.Regular.book e) r p B (LocalChoice.Regular.margin n r) →
+          ∃ f, LocalChoice.Extension.Works (LocalChoice.Transversal.F e) (LocalChoice.Transversal.separate e) f r p
+LocalChoice.Transversal.cost_positive : ∀ (r s : ℕ), 0 < r → 0 < LocalChoice.Transversal.overheadCost r s

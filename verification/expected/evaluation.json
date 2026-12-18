@@ -1,0 +1,79 @@
+[
+  {
+    "r": 4,
+    "k": 3,
+    "dimension": 7,
+    "s": 3,
+    "n": 26,
+    "records": 8,
+    "reconstructions": 32,
+    "probes": 505,
+    "wrong_sign_failures": 7
+  },
+  {
+    "r": 5,
+    "k": 4,
+    "dimension": 9,
+    "s": 4,
+    "n": 60,
+    "records": 16,
+    "reconstructions": 80,
+    "probes": 515,
+    "wrong_sign_failures": 15
+  },
+  {
+    "r": 6,
+    "k": 4,
+    "dimension": 10,
+    "s": 3,
+    "n": 77,
+    "records": 16,
+    "reconstructions": 240,
+    "probes": 383,
+    "wrong_sign_failures": 15
+  },
+  {
+    "r": 7,
+    "k": 5,
+    "dimension": 12,
+    "s": 3,
+    "n": 175,
+    "records": 32,
+    "reconstructions": 672,
+    "probes": 482,
+    "wrong_sign_failures": 31
+  },
+  {
+    "r": 9,
+    "k": 7,
+    "dimension": 16,
+    "s": 4,
+    "n": 914,
+    "records": 128,
+    "reconstructions": 4608,
+    "probes": 1373,
+    "wrong_sign_failures": 127
+  },
+  {
+    "r": 9,
+    "k": 5,
+    "dimension": 14,
+    "s": 2,
+    "n": 241,
+    "records": 32,
+    "reconstructions": 4032,
+    "probes": 400,
+    "wrong_sign_failures": 31
+  },
+  {
+    "r": 10,
+    "k": 7,
+    "dimension": 17,
+    "s": 3,
+    "n": 1044,
+    "records": 128,
+    "reconstructions": 15360,
+    "probes": 1354,
+    "wrong_sign_failures": 127
+  }
+]

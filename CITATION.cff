@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite this software version for the Lean proofs and verification programs."
+type: software
+title: "Local duplicate suppression in vector search — Lean 4 proofs and verification programs"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+date-released: "2026-12-18"
+doi: "10.5281/zenodo.25370893"
+repository-code: "https://github.com/astandrik/local-duplicate-suppression"
+license: MIT
+keywords:
+  - vector search
+  - duplicate suppression
+  - inverted lists
+  - directed girth
+  - Lean 4
+  - formal verification

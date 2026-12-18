@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "balanced_half": 19,
+    "binary_matrices": 1652,
+    "broken_interval_controls": 888,
+    "complement_cases": 764,
+    "direct_dot_routes": 116729,
+    "full_grid_instances": 6,
+    "line_tests": 21700,
+    "matrix_entries": 59956442,
+    "multiset_comparisons": 22630,
+    "omits_exactly_r": 57
+  },
+  "max_sorted_score_drift": 1.0408340855860843e-15,
+  "min_margin_ratio": 449.883984
+}
